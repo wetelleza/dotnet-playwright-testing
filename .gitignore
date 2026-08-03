@@ -3,6 +3,8 @@ obj/
 *.user
 .vs/
 TestResults/
+Reports/
 playwright-report/
 test-results/
 *.trx
+*.feature.cs

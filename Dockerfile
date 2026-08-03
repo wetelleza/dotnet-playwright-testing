@@ -9,4 +9,4 @@ COPY PlaywrightDemo/. ./PlaywrightDemo/
 WORKDIR /src/PlaywrightDemo
 RUN dotnet build -c Release
 
-ENTRYPOINT ["dotnet", "test", "-c", "Release", "--logger", "trx;LogFileName=test-results.trx", "--results-directory", "/src/PlaywrightDemo/TestResults"]
+ENTRYPOINT ["dotnet", "test", "-c", "Release", "--logger", "trx;LogFileName=test-results.trx", "--results-directory", "/src/PlaywrightDemo/Reports"]

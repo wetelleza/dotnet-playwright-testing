@@ -1,10 +1,11 @@
 using Microsoft.Playwright;
+using PlaywrightDemo.Config;
 
 namespace PlaywrightDemo.Pages;
 
 public class TodoPage
 {
-    public const string Url = "https://demo.playwright.dev/todomvc";
+    public static string Url => TestSettings.TodoAppUrl;
 
     private readonly IPage _page;
 
