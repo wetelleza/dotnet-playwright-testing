@@ -13,7 +13,12 @@ public class PlaywrightDriver : IAsyncDisposable
     public async Task InitializeAsync()
     {
         _playwright = await Playwright.CreateAsync();
-        _browser = await _playwright.Chromium.LaunchAsync(new() { Headless = true });
+        var headed = Environment.GetEnvironmentVariable("HEADED") == "1";
+        _browser = await _playwright.Chromium.LaunchAsync(new()
+        {
+            Headless = !headed,
+            SlowMo = headed ? 300 : 0,
+        });
         _context = await _browser.NewContextAsync();
         Page = await _context.NewPageAsync();
     }
